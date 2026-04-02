@@ -1,0 +1,101 @@
+\documentclass[../memoire.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Résultats principaux}
+\label{chap:deux}
+
+Dans ce chapitre, nous développons les résultats originaux du mémoire. Nous nous appuyons systématiquement sur les outils établis au chapitre~\ref{chap:un}.
+
+% --------------------------------------------------------
+\section{Présentation du problème}
+
+Soit $(E, \|\cdot\|)$ un espace de Banach et $T : E \to E$ un opérateur linéaire borné. Nous nous intéressons à la résolution de l'équation
+\begin{equation}
+  \label{eq:principale}
+  Tx = y, \quad y \in E \text{ donné}.
+\end{equation}
+
+\begin{remarque}
+  L'équation~\eqref{eq:principale} modélise de nombreux problèmes concrets : équations différentielles, systèmes linéaires en dimension finie, équations intégrales, etc.
+\end{remarque}
+
+% --------------------------------------------------------
+\section{Résultat principal}
+
+\begin{theoreme}
+  \label{thm:principal}
+  Sous les hypothèses [H1] et [H2], l'équation~\eqref{eq:principale} admet une unique solution $x^* \in E$ vérifiant
+  \[
+    \|x^*\| \leq C\, \|y\|,
+  \]
+  où $C > 0$ est une constante ne dépendant que de $T$.
+\end{theoreme}
+
+\begin{proof}
+  \textbf{Existence.} On définit l'opérateur $\Phi : E \to E$ par
+  \[
+    \Phi(x) = x - \alpha(Tx - y),
+  \]
+  pour $\alpha > 0$ bien choisi. On vérifie que $\Phi$ est une contraction et on applique le théorème~\ref{thm:banach}.
+
+  \medskip
+  \textbf{Unicité.} Si $x_1$ et $x_2$ sont deux solutions, alors $T(x_1 - x_2) = 0$. L'hypothèse [H2] implique $x_1 - x_2 = 0$.
+
+  \medskip
+  \textbf{Estimation.} On a
+  \[
+    \|x^*\| = \|T^{-1}y\| \leq \|T^{-1}\|\, \|y\|,
+  \]
+  ce qui donne $C = \|T^{-1}\|$.
+\end{proof}
+
+% --------------------------------------------------------
+\section{Application numérique}
+
+Illustrons le théorème~\ref{thm:principal} sur un exemple simple. Considérons
+\[
+  T =
+  \begin{pmatrix}
+    2 & -1 \\
+    0 &  3
+  \end{pmatrix}, \qquad
+  y =
+  \begin{pmatrix}
+    1 \\ 6
+  \end{pmatrix}.
+\]
+
+La résolution de $Tx = y$ donne :
+\[
+  x^* =
+  \begin{pmatrix}
+    5/2 \\ 2
+  \end{pmatrix}.
+\]
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      xlabel={Itération $n$},
+      ylabel={$\|x_n - x^*\|$},
+      ymode=log,
+      grid=both,
+      thick,
+      legend pos=north east
+    ]
+      \addplot[NavyBlue, mark=*] coordinates {
+        (0, 1.0) (1, 0.5) (2, 0.25) (3, 0.125)
+        (4, 0.0625) (5, 0.03125) (6, 0.015)
+      };
+      \addlegendentry{Convergence itérative}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Convergence de la suite itérative vers $x^*$ (échelle logarithmique)}
+  \label{fig:convergence}
+\end{figure}
+
+La figure~\ref{fig:convergence} confirme la convergence géométrique prévue par le théorème du point fixe de Banach. On cite ici \cite{brezis2011} pour plus de détails.
+
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[../memoire.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Rappels d'algèbre linéaire}
+\label{ann:A}
+
+Cette annexe rappelle quelques résultats d'algèbre linéaire utilisés dans le corps du mémoire.
+
+% --------------------------------------------------------
+\section{Valeurs propres et spectre}
+
+\begin{definition}
+  Soit $A \in \mathcal{M}_n(\mathbb{R})$. On appelle \emph{valeur propre} de $A$ tout scalaire $\lambda \in \mathbb{C}$ tel qu'il existe un vecteur non nul $v \in \mathbb{C}^n$ vérifiant
+  \[
+    Av = \lambda v.
+  \]
+  L'ensemble de toutes les valeurs propres de $A$ est appelé \emph{spectre} de $A$ et noté $\sigma(A)$.
+\end{definition}
+
+\begin{theoreme}[Cayley–Hamilton]
+  Tout endomorphisme $A$ d'un espace vectoriel de dimension finie vérifie son propre polynôme caractéristique :
+  \[
+    p_A(A) = 0,
+  \]
+  où $p_A(\lambda) = \det(\lambda I - A)$.
+\end{theoreme}
+
+% --------------------------------------------------------
+\section{Décomposition en valeurs singulières}
+
+Toute matrice $A \in \mathcal{M}_{m \times n}(\mathbb{R})$ se décompose sous la forme
+\[
+  A = U \Sigma V^\top,
+\]
+où $U \in \mathcal{M}_m(\mathbb{R})$ et $V \in \mathcal{M}_n(\mathbb{R})$ sont orthogonales, et $\Sigma$ est une matrice diagonale rectangulaire dont les entrées diagonales $\sigma_1 \geq \sigma_2 \geq \cdots \geq 0$ sont appelées \emph{valeurs singulières} de $A$.
+
+\end{document}

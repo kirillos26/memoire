@@ -1,0 +1,42 @@
+% ============================================================
+%  MEMOIRE.TEX — Fichier principal (point d'entrée)
+% ============================================================
+\documentclass[12pt, a4paper]{report}
+
+\input{preamble}   % charge tous les packages et réglages
+
+% ============================================================
+\begin{document}
+
+% ---------- Pages liminaires --------------------------------
+\pagenumbering{roman}
+
+\subfile{frontmatter/page_garde}
+\subfile{frontmatter/dedicaces}
+\subfile{frontmatter/remerciements}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\subfile{frontmatter/abreviations}
+\subfile{frontmatter/resume}
+\subfile{frontmatter/abstract}
+
+% ---------- Corps du mémoire --------------------------------
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\subfile{chapters/introduction}
+\subfile{chapters/chapitre1}
+\subfile{chapters/chapitre2}
+\subfile{chapters/conclusion}
+
+% ---------- Bibliographie -----------------------------------
+\printbibliography[heading=bibintoc, title={Bibliographie}]
+
+% ---------- Annexes -----------------------------------------
+\appendix
+\subfile{annexes/annexeA}
+
+\end{document}

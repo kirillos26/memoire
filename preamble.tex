@@ -1,0 +1,85 @@
+% ============================================================
+%  PREAMBLE.TEX — Packages et réglages globaux du mémoire
+% ============================================================
+
+% ----- Encodage & langue ------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,english]{babel}   % dernier = langue principale
+
+% ----- Mise en page -----------------------------------------
+\usepackage[
+  a4paper,
+  top=3cm, bottom=3cm,
+  left=3.5cm, right=2.5cm
+]{geometry}
+\usepackage{setspace}
+\onehalfspacing                      % interligne 1,5
+
+% ----- En-têtes et pieds de page ----------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ----- Mathématiques ----------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}                      % bold math
+
+% ----- Théorèmes et environnements --------------------------
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}[chapter]
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{corollaire}[theoreme]{Corollaire}
+\newtheorem{proposition}[theoreme]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Définition}
+\newtheorem{exemple}[theoreme]{Exemple}
+
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remarque}
+
+% ----- Graphiques & couleurs --------------------------------
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Tableaux ---------------------------------------------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+
+% ----- Liens hypertexte -------------------------------------
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyBlue,
+  citecolor=ForestGreen,
+  urlcolor=BrickRed
+]{hyperref}
+
+% ----- Bibliographie ----------------------------------------
+\usepackage[
+  backend=biber,
+  style=alphabetic,
+  sorting=nyt
+]{biblatex}
+\addbibresource{bibliographie.bib}
+
+% ----- Sous-fichiers (compilation indépendante) -------------
+\usepackage{subfiles}
+
+% ----- Divers -----------------------------------------------
+\usepackage{lipsum}                  % texte de remplissage
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{microtype}               % meilleure justification

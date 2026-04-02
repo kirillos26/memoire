@@ -1,0 +1,116 @@
+\documentclass[../memoire.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Préliminaires mathématiques}
+\label{chap:un}
+
+Ce chapitre rassemble les définitions, théorèmes et propriétés classiques qui constituent le socle théorique du mémoire. Le lecteur familier avec ces notions pourra le parcourir rapidement pour se familiariser avec les notations adoptées.
+
+% --------------------------------------------------------
+\section{Espaces métriques et topologie}
+
+\begin{definition}
+  Soit $X$ un ensemble non vide. On appelle \emph{distance} sur $X$ toute application
+  \[
+    d : X \times X \longrightarrow \mathbb{R}_+
+  \]
+  vérifiant, pour tous $x, y, z \in X$ :
+  \begin{enumerate}[label=(\roman*)]
+    \item $d(x,y) = 0 \iff x = y$ \hfill (séparation)
+    \item $d(x,y) = d(y,x)$ \hfill (symétrie)
+    \item $d(x,z) \leq d(x,y) + d(y,z)$ \hfill (inégalité triangulaire)
+  \end{enumerate}
+  Le couple $(X,d)$ est alors appelé \emph{espace métrique}.
+\end{definition}
+
+\begin{exemple}
+  L'application $d(x,y) = |x-y|$ définit une distance sur $\mathbb{R}$, appelée \emph{distance usuelle}.
+\end{exemple}
+
+\begin{theoreme}[Théorème du point fixe de Banach]
+  \label{thm:banach}
+  Soit $(X,d)$ un espace métrique complet et $f : X \to X$ une contraction, c'est-à-dire qu'il existe $k \in [0,1[$ tel que
+  \[
+    d\bigl(f(x),\, f(y)\bigr) \leq k\, d(x,y) \quad \forall\, x,y \in X.
+  \]
+  Alors $f$ admet un unique point fixe $x^* \in X$, et pour tout $x_0 \in X$, la suite
+  $x_{n+1} = f(x_n)$ converge vers $x^*$.
+\end{theoreme}
+
+\begin{proof}
+  On construit la suite $(x_n)$ par $x_{n+1} = f(x_n)$. Par récurrence, on montre que
+  \[
+    d(x_{n+1}, x_n) \leq k^n\, d(x_1, x_0).
+  \]
+  Puisque $k < 1$, la suite est de Cauchy. Par complétude de $X$, elle converge vers un point $x^* \in X$. La continuité de $f$ assure que $f(x^*) = x^*$. L'unicité découle directement de la condition de contraction.
+\end{proof}
+
+% --------------------------------------------------------
+\section{Espaces vectoriels normés}
+
+\begin{definition}
+  Un \emph{espace vectoriel normé} (e.v.n.) est un couple $(E, \|\cdot\|)$ où $E$ est un espace vectoriel sur $\mathbb{R}$ (ou $\mathbb{C}$) et $\|\cdot\| : E \to \mathbb{R}_+$ est une \emph{norme}, c'est-à-dire vérifie :
+  \begin{enumerate}[label=(\roman*)]
+    \item $\|x\| = 0 \iff x = 0$
+    \item $\|\lambda x\| = |\lambda|\, \|x\|$ pour tout $\lambda \in \mathbb{R}$, $x \in E$
+    \item $\|x+y\| \leq \|x\| + \|y\|$ (inégalité triangulaire)
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}
+  Tout espace vectoriel normé est un espace métrique pour la distance induite
+  $d(x,y) = \|x - y\|$.
+\end{proposition}
+
+\begin{proof}
+  La vérification des axiomes d'une distance est immédiate à partir de ceux d'une norme.
+\end{proof}
+
+% --------------------------------------------------------
+\section{Un exemple de figure avec TikZ}
+
+La figure~\ref{fig:cercle} illustre la boule unité dans $(\mathbb{R}^2, \|\cdot\|_2)$.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      axis equal,
+      axis lines=center,
+      xlabel={$x$}, ylabel={$y$},
+      xmin=-1.5, xmax=1.5,
+      ymin=-1.5, ymax=1.5,
+      xtick={-1,0,1}, ytick={-1,0,1},
+    ]
+      \addplot[
+        thick, NavyBlue, fill=NavyBlue!15,
+        domain=0:360, samples=200
+      ]({cos(x)},{sin(x)});
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Boule unité ouverte dans $(\mathbb{R}^2, \|\cdot\|_2)$}
+  \label{fig:cercle}
+\end{figure}
+
+% --------------------------------------------------------
+\section{Un exemple de tableau}
+
+Le tableau~\ref{tab:normes} compare les principales normes sur $\mathbb{R}^n$.
+
+\begin{table}[H]
+  \centering
+  \caption{Normes classiques sur $\mathbb{R}^n$}
+  \label{tab:normes}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Norme & Formule & Nom \\
+    \midrule
+    $\|\cdot\|_1$ & $\displaystyle\sum_{i=1}^n |x_i|$ & Norme 1 (Manhattan) \\[6pt]
+    $\|\cdot\|_2$ & $\displaystyle\sqrt{\sum_{i=1}^n x_i^2}$ & Norme euclidienne \\[6pt]
+    $\|\cdot\|_\infty$ & $\displaystyle\max_{1\leq i\leq n} |x_i|$ & Norme sup \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}
