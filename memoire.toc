@@ -1,0 +1,20 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Remerciements}{ii}{chapter*.2}%
+\contentsline {chapter}{Liste des abréviations}{vi}{chapter*.6}%
+\contentsline {chapter}{Résumé}{vii}{chapter*.7}%
+\contentsline {chapter}{Abstract}{viii}{chapter*.8}%
+\contentsline {chapter}{Introduction générale}{1}{chapter*.9}%
+\contentsline {chapter}{\numberline {1}Préliminaires mathématiques}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Espaces métriques et topologie}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Espaces vectoriels normés}{4}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Un exemple de figure avec TikZ}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Un exemple de tableau}{5}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Résultats principaux}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Présentation du problème}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Résultat principal}{6}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Application numérique}{7}{section.2.3}%
+\contentsline {chapter}{Conclusion générale}{8}{chapter*.17}%
+\contentsline {chapter}{Bibliographie}{9}{chapter*.20}%
+\contentsline {chapter}{\numberline {A}Rappels d'algèbre linéaire}{10}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Valeurs propres et spectre}{10}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Décomposition en valeurs singulières}{10}{section.A.2}%
